@@ -28,6 +28,19 @@ I recommend forking this repository to create your own set of dotfiles.
 - [macOS apps and VSCode extensions](setup/Brewfile) I use
 - [macOS tips & tricks](/docs/macOS%20Tips%20&%20Tricks.md)
 
+## Mackup (app settings backup)
+
+Settings for apps/dotfiles are backed up with [Mackup](https://github.com/lra/mackup) into [`mackup/`](mackup/).
+Only an explicit allowlist is synced (see [`tilde/.mackup.cfg`](tilde/.mackup.cfg)). Credentials and
+personal data (ssh, docker, gh, git identity, auth tokens) are intentionally excluded.
+
+```shell
+brew install mackup
+cp tilde/.mackup.cfg ~/.mackup.cfg   # adjust `path` to where this repo lives
+mackup backup                        # update backup, then review `git diff` before committing
+mackup restore                       # on a new machine
+```
+
 ## Installation
 
 1. Enable **Firewall** under **System Settings** → **Network**
