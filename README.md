@@ -10,10 +10,12 @@ My macOS setup: shell config, Homebrew apps and app settings (via [Mackup](https
 | `zsh/` | `env.zsh`, `aliases.zsh`, `functions.zsh` sourced by `.zshrc` |
 | `bin/` | Small scripts, added to `PATH` |
 | `setup/Brewfile` | Everything installed with Homebrew (formulae, casks, VS Code extensions) |
+| `setup/runtimes.sh` | Node (fnm), Bun, Java (SDKMAN) and global JS packages |
+| `setup/packages/` | Lists of global npm / pnpm / bun packages and SDKMAN versions (refreshed by `backup-mac`) |
 | `setup/macos.sh` | Optional macOS defaults (review before running) |
 | `tilde/.mackup.cfg` | Mackup config (allowlist only) |
 | `mackup-apps/` | Custom Mackup app definitions that skip credentials and personal data |
-| `mackup/` | The backed-up app settings (git, VS Code, Ghostty, tmux, Terminal, Moom, OpenCode) |
+| `mackup/` | The backed-up app settings (git, VS Code, Ghostty, Terminal, Moom, OpenCode) |
 
 Machine-specific shell config goes in `~/.zshrc.local` (not tracked).
 
@@ -24,6 +26,11 @@ xcode-select --install
 git clone https://github.com/suchcodemuchwow/dotfiles.git ~/Developer/dotfiles
 ~/Developer/dotfiles/setup.sh
 ```
+
+## Global JS packages
+
+Install global packages with **pnpm** (`pnpm add -g <pkg>`), not npm. `backup-mac` records the npm, pnpm and bun
+lists in `setup/packages/` and `setup/runtimes.sh` reinstalls them on a new Mac.
 
 ## Updating
 

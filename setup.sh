@@ -28,6 +28,9 @@ fi
 step "Apps, tools, VS Code extensions (setup/Brewfile)"
 brew bundle --file="$DOTFILES/setup/Brewfile"
 
+step "Runtimes and global packages (Node, Bun, Java, pnpm/npm/bun packages)"
+"$DOTFILES/setup/runtimes.sh" || echo "runtimes.sh reported problems; re-run it later"
+
 step "Shell and Mackup config"
 link "$DOTFILES/tilde/.zshrc" "$HOME/.zshrc"
 link "$DOTFILES/tilde/.ripgreprc" "$HOME/.ripgreprc"
@@ -36,15 +39,19 @@ link "$DOTFILES/tilde/.mackup.cfg" "$HOME/.mackup.cfg"
 link "$DOTFILES/mackup-apps" "$HOME/.mackup"
 
 step "Restore app settings with Mackup"
-echo "This overwrites git, VS Code, Ghostty, tmux, Terminal, Moom and OpenCode settings with the repo copy."
+echo "This overwrites git, VS Code, Ghostty, Terminal, Moom and OpenCode settings with the repo copy."
 read -r -p "Run 'mackup restore'? [y/N] " yn
 [[ "$yn" =~ ^[Yy]$ ]] && mackup restore
+
+step "Weekly backup schedule"
+"$DOTFILES/bin/backup-mac" --install
 
 cat <<'MSG'
 
 Done. Manual steps left:
   - git identity is the GitHub noreply address (see ~/.gitconfig); `gh auth login`
   - Create ~/.zshrc.local for machine-specific paths/aliases (not tracked)
+  - Kokoro TTS model files (~/kokoro-v1.0.onnx, ~/voices-v1.0.bin) are not in the repo
   - Sign in to Bitwarden / Raycast (import settings), Claude, OpenCode (auth is NOT backed up)
   - Optional: ./setup/macos.sh to apply macOS defaults (review it first)
 MSG

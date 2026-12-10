@@ -78,8 +78,6 @@ brew "mailsy"
 brew "mas"
 # NCurses Disk Usage
 brew "ncdu"
-# Ambitious Vim-fork focused on extensibility and agility
-brew "neovim"
 # Development kit for the Java programming language
 brew "openjdk@17", link: true
 # Swiss-army knife of markup format conversion
@@ -104,8 +102,6 @@ brew "tesseract"
 brew "tesseract-lang"
 # Official tldr client written in Rust
 brew "tlrc"
-# Terminal multiplexer
-brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -206,8 +202,6 @@ vscode "tamasfe.even-better-toml"
 vscode "unifiedjs.vscode-mdx"
 vscode "unional.vscode-sort-package-json"
 vscode "usernamehw.errorlens"
-vscode "vscodevim.vim"
 vscode "yoavbls.pretty-ts-errors"
 uv "kokoro-tts"
 uv "opencode-monitor[charts,export]"
-npm "prettier"

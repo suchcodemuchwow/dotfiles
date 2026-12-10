@@ -17,7 +17,12 @@ LABEL="local.backup-mac"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG="$HOME/Library/Logs/backup-mac.log"
 BREWFILE="setup/Brewfile"
-TRACKED=(mackup "$BREWFILE")
+PKG="setup/packages"
+TRACKED=(mackup "$BREWFILE" "$PKG")
+
+# Installed here but deliberately NOT tracked in the Brewfile
+IGNORE_BREW=(tmux neovim)
+IGNORE_VSCODE=(vscodevim.vim)
 
 log()    { print -r -- "$(date '+%F %T') $*" | tee -a "$LOG"; }
 notify() { osascript -e "display notification \"$1\" with title \"backup-mac\"" >/dev/null 2>&1; }
@@ -34,7 +39,7 @@ scan() {
   if [[ -n "$bad" ]]; then print -r -- "FORBIDDEN FILE NAME:"; print -r -- "$bad"; hits=1; fi
 
   # 2. content: build a text view of everything (binary plists converted to xml)
-  find mackup "$BREWFILE" -type f 2>/dev/null | while read -r f; do
+  find mackup "$BREWFILE" "$PKG" -type f 2>/dev/null | while read -r f; do
     mkdir -p "$tmp/$(dirname "$f")"
     if [[ "$f" == *.plist ]]; then
       # binary plist -> xml; drop base64 <data> payload lines (encoded fonts/colors, not text secrets)
@@ -121,12 +126,20 @@ if brew bundle dump --file="$tmpb" --force >>"$LOG" 2>&1; then
   full=$( (brew list --full-name; brew list --cask --full-name) 2>/dev/null | grep / )
   {
     sed -n '1,/^$/p' "$BREWFILE"        # preserved header (comments up to first blank line)
+    prev=""
     while IFS= read -r line; do
+      if [[ "$line" == \#* ]]; then [[ -n "$prev" ]] && print -r -- "$prev"; prev="$line"; continue; fi
+      skip=0
       if [[ "$line" == tap\ * ]]; then
         t=${${line#tap \"}%%\"*}
-        [[ "$t" == homebrew/* ]] && continue
-        print -r -- "$full" | grep -q "^$t/" || continue
+        [[ "$t" == homebrew/* ]] && skip=1
+        print -r -- "$full" | grep -q "^$t/" || skip=1
       fi
+      [[ "$line" == npm\ * ]] && skip=1   # global npm packages are tracked in setup/packages/npm.txt
+      if [[ "$line" =~ '^brew "([^"]+)"' ]]; then (( ${IGNORE_BREW[(Ie)${match[1]}]} )) && skip=1; fi
+      if [[ "$line" =~ '^vscode "([^"]+)"' ]]; then (( ${IGNORE_VSCODE[(Ie)${match[1]}]} )) && skip=1; fi
+      if (( skip )); then prev=""; continue; fi
+      [[ -n "$prev" ]] && { print -r -- "$prev"; prev=""; }
       print -r -- "$line"
     done < "$tmpb"
   } > "$BREWFILE.new" && mv "$BREWFILE.new" "$BREWFILE"
@@ -134,6 +147,22 @@ else
   log "brew bundle dump failed (see log)"
 fi
 rm -f "$tmpb"
+
+# 2b. global packages + runtimes (names only; versions float to latest on restore)
+mkdir -p "$PKG"
+if command -v jq >/dev/null; then
+  command -v npm  >/dev/null && npm ls -g --depth=0 --json 2>/dev/null \
+    | jq -r '.dependencies // {} | keys[] | select(. != "npm" and . != "corepack")' | sort > "$PKG/npm.txt"
+  command -v pnpm >/dev/null && PNPM_HOME="${PNPM_HOME:-$HOME/Library/pnpm}" pnpm ls -g --depth=0 --json 2>/dev/null \
+    | jq -r '.[0].dependencies // {} | keys[]' | sort > "$PKG/pnpm.txt"
+  [[ -f "$HOME/.bun/install/global/package.json" ]] && jq -r \
+    '.dependencies // {} | to_entries[] | if (.value | test(":")) then .value else .key end' \
+    "$HOME/.bun/install/global/package.json" | sort > "$PKG/bun.txt"
+fi
+: > "$PKG/sdkman.txt"
+for c in "$HOME"/.sdkman/candidates/*(N/); do
+  for v in "$c"/*(N/); do [[ "${v:t}" == current ]] || print -r -- "${c:t} ${v:t}" >> "$PKG/sdkman.txt"; done
+done
 
 # 3. nothing changed?
 if [[ -z "$(git status --porcelain -- "${TRACKED[@]}")" ]]; then
