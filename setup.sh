@@ -51,7 +51,7 @@ cat <<'MSG'
 Done. Manual steps left:
   - git identity is the GitHub noreply address (see ~/.gitconfig); `gh auth login`
   - Create ~/.zshrc.local for machine-specific paths/aliases (not tracked)
-  - Kokoro TTS model files (~/kokoro-v1.0.onnx, ~/voices-v1.0.bin) are not in the repo
+  - Kokoro TTS model files (~/AI/models/kokoro-v1.0.onnx, ~/AI/models/voices-v1.0.bin) are not in the repo
   - Sign in to Bitwarden / Raycast (import settings), Claude, OpenCode (auth is NOT backed up)
   - Optional: ./setup/macos.sh to apply macOS defaults (review it first)
 MSG
