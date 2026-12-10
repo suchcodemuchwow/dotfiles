@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Safe, unattended dotfiles backup. NEVER pushes.
+# Safe, unattended backup-mac. NEVER pushes.
 #
-#   dotfiles-backup             run now: mackup backup + Brewfile refresh + secret scan + local commit
-#   dotfiles-backup --check     only run the secret scan on what is currently in the repo
-#   dotfiles-backup --install   schedule it weekly (launchd, Sundays 10:00)
-#   dotfiles-backup --uninstall remove the schedule
+#   backup-mac             run now: mackup backup + Brewfile refresh + secret scan + local commit
+#   backup-mac --check     only run the secret scan on what is currently in the repo
+#   backup-mac --install   schedule it weekly (launchd, Sundays 10:00)
+#   backup-mac --uninstall remove the schedule
 #
 # If the scan finds anything suspicious, nothing is committed and the generated files are discarded.
 # Review and push yourself:  cd ~/Developer/dotfiles && git log -p -1 && git push
@@ -13,14 +13,14 @@ set -u
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 DOTFILES="$HOME/Developer/dotfiles"
-LABEL="local.dotfiles-backup"
+LABEL="local.backup-mac"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
-LOG="$HOME/Library/Logs/dotfiles-backup.log"
+LOG="$HOME/Library/Logs/backup-mac.log"
 BREWFILE="setup/Brewfile"
 TRACKED=(mackup "$BREWFILE")
 
 log()    { print -r -- "$(date '+%F %T') $*" | tee -a "$LOG"; }
-notify() { osascript -e "display notification \"$1\" with title \"dotfiles backup\"" >/dev/null 2>&1; }
+notify() { osascript -e "display notification \"$1\" with title \"backup-mac\"" >/dev/null 2>&1; }
 
 # ---------------------------------------------------------------- scan
 # Returns 0 when clean. Prints findings and returns 1 otherwise.
@@ -73,7 +73,7 @@ install_agent() {
 <dict>
   <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
-  <array><string>/bin/zsh</string><string>$DOTFILES/bin/dotfiles-backup</string></array>
+  <array><string>/bin/zsh</string><string>$DOTFILES/bin/backup-mac</string></array>
   <key>StartCalendarInterval</key>
   <dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>$LOG</string>

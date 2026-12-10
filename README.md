@@ -27,11 +27,14 @@ git clone https://github.com/suchcodemuchwow/dotfiles.git ~/Developer/dotfiles
 
 ## Updating
 
+`backup-mac` does it all safely: runs `mackup backup`, refreshes the Brewfile, scans for secrets/personal data
+and makes a **local** commit (it never pushes). It runs weekly (Sundays 10:00) via launchd.
+
 ```shell
-mackup backup                                              # copy current app settings into mackup/
-brew bundle dump --file=setup/Brewfile --force             # refresh the Brewfile
-git diff                                                   # review: nothing personal or secret
-git add -A && git commit -m "Update dotfiles" && git push
+backup-mac              # run now
+backup-mac --check      # only scan what is in the repo
+backup-mac --install    # (re)create the weekly schedule; --uninstall removes it
+git push                # after reviewing the commit
 ```
 
 ## What is intentionally NOT backed up
