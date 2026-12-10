@@ -1,0 +1,29 @@
+.DS_Store
+node_modules/
+
+### Editor / IDE ###
+.vscode/
+.idea/
+*.swp
+*.swo
+
+### Environment ###
+.env
+.env.local
+*.local
+
+### Python ###
+__pycache__/
+*.pyc
+.venv/
+
+### OS ###
+Thumbs.db
+
+### Expo ###
+.expo/
+.kotlin/
+
+### Caches ###
+.cache/
+.eslintcache

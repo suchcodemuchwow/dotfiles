@@ -1,137 +1,213 @@
-tap "encoredev/tap"
-tap "epk/epk"
-tap "felixkratz/formulae"
-tap "git-friendly/git-friendly"
-tap "keith/formulae"
-tap "lihaoyun6/tap"
-tap "mike-engel/jwt-cli"
-tap "mobile-dev-inc/tap"
-tap "nikitabobko/tap"
-tap "stripe/stripe-cli"
-tap "supabase/tap"
-tap "teamookla/speedtest"
-tap "trentm/tap"
-tap "xo/xo"
+# Generated from the current Mac with `brew bundle dump`, then pruned.
+# Install everything:  brew bundle --file=setup/Brewfile
+# Refresh from this Mac:  brew bundle dump --file=setup/Brewfile --force
+#
+# Installed by hand (not in Homebrew): Claude, Handy, Comoji, MEGAsync, ProtonVPN,
+# Raindrop.io, Logi Options+, Moom, Safari extensions.
+
+tap "anomalyco/tap", trusted: true
+tap "antoniorodr/memo"
+tap "jandedobbeleer/oh-my-posh", trusted: true
+tap "lihaoyun6/tap", trusted: true
+tap "normen/tap"
+tap "sachaos/todoist", trusted: true
+tap "schappim/ekctl", trusted: true
+# Tool for reverse engineering 3rd party, closed, binary Android apps
+brew "apktool"
+# MPEG-4 command-line tool
+brew "atomicparsley"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-brew "ripgrep"
-brew "codex"
+# Secure and free password manager for all of your devices
+brew "bitwarden-cli"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
+# Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
+# GNU File, Shell, and Text utilities
 brew "coreutils"
+# Terminal visual disk space navigator
+brew "diskonaut"
+# Pack, ship and run any application as a lightweight container
 brew "docker"
+# Isolated development environments using Docker
 brew "docker-compose"
-brew "duti"
+# Speech synthesizer that supports more than hundred languages and accents
+brew "espeak-ng"
+# XML 1.0 parser
+brew "expat"
+# Modern, maintained replacement for ls
 brew "eza"
+# Simple, fast and user-friendly alternative to find
 brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Fast and simple Node.js version manager
 brew "fnm"
+# Command-line fuzzy finder written in Go
 brew "fzf"
-brew "gemini-cli"
+# GitHub command-line tool
 brew "gh"
+# Distributed revision control system
 brew "git"
+# Syntax-highlighting pager for git and diff output
 brew "git-delta"
-brew "go"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# CLI for Drive, Gmail, Calendar, Sheets, Docs, Chat, Admin, and more
+brew "googleworkspace-cli"
+# Simple zero-configuration command-line HTTP server
 brew "http-server"
+# Command-line tool to export and inspect local iMessage database
 brew "imessage-exporter"
+# Alternative to the official immich-CLI command written in Go
+brew "immich-go"
+# Dex to Java decompiler
 brew "jadx"
+# Lightweight and flexible command-line JSON processor
 brew "jq"
-brew "lazygit"
-brew "libpq"
-brew "llama.cpp"
+# Curses-based tool for viewing and analyzing log files
 brew "lnav"
+# Keep your Mac's application settings in sync
 brew "mackup"
+# Quickly generate a temporary email address
 brew "mailsy"
+# Mac App Store command-line interface
 brew "mas"
-brew "mods"
-brew "openjdk@17"
-brew "pgcli"
+# NCurses Disk Usage
+brew "ncdu"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Development kit for the Java programming language
+brew "openjdk@17", link: true
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Execute binaries from Python packages in isolated environments
 brew "pipx"
+# Fast, disk space efficient package manager
 brew "pnpm"
+# PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
+# Interpreted, interactive, object-oriented programming language
 brew "python@3.11"
-brew "ruby"
-brew "starship"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.12"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Send macOS User Notifications from the command-line
 brew "terminal-notifier"
+# OCR (Optical Character Recognition) engine
 brew "tesseract"
+# Enables extra languages support for Tesseract
+brew "tesseract-lang"
+# Official tldr client written in Rust
 brew "tlrc"
+# Terminal multiplexer
 brew "tmux"
+# Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Execute commands when watched files change
 brew "watchexec"
+# Watch files and take action when they change
 brew "watchman"
+# Internet file retriever
 brew "wget"
-brew "whisper-cpp"
+# Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# Shell extension to navigate your filesystem faster
 brew "zoxide"
-brew "zsh"
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-brew "keith/formulae/reminders-cli"
-brew "mike-engel/jwt-cli/jwt-cli"
-cask "nikitabobko/tap/aerospace"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
+# CLI app to manage your Apple Notes and Apple reminders
+brew "antoniorodr/memo/memo", trusted: true
+# Prompt theme engine for any shell
+brew "jandedobbeleer/oh-my-posh/oh-my-posh"
+# Command-line interface for WhatsApp
+brew "normen/tap/whatscli", trusted: true
+# Todoist CLI client
+brew "sachaos/todoist/todoist"
+# macOS CLI tool for managing Calendar events and Reminders via EventKit
+brew "schappim/ekctl/ekctl"
+# Get the battery level of all your devices on your Mac.
 cask "lihaoyun6/tap/airbattery"
-cask "betterdisplay"
-cask "font-meslo-lg-nerd-font"
-cask "epk/epk/font-sf-mono-nerd-font"
-cask "font-symbols-only-nerd-font"
-cask "iina"
-cask "iterm2"
-cask "meld"
+# Command-line tools for building and debugging Android apps
+cask "android-commandlinetools"
+# Memory training application
+cask "anki"
+# Open source desktop password manager with encrypted vault and autofilling
+cask "bitwarden"
+# Native GUI for Homebrew casks
+cask "caskhub"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Downloads videos from different websites
+cask "downie"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Set of tools to manage resources and applications hosted on Google Cloud
+cask "gcloud-cli"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Multi-platform web browser
 cask "microsoft-edge"
-cask "moom"
-cask "mullvad-vpn"
-cask "ngrok"
+# Intercept, modify, replay, save HTTP/S traffic
+cask "mitmproxy"
+# Tool to control external monitor brightness & volume
+cask "monitorcontrol"
+# Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
-cask "postman"
+# Quick Look generator for Markdown files
 cask "qlmarkdown"
-cask "sensiblesidebuttons"
-cask "stats"
+# Control your tools with a few keystrokes
+cask "raycast"
+# Open-source media center
+cask "stremio"
+# Quicklook extension for source files
 cask "syntax-highlight"
+# Native GUI tool for relational databases
+cask "tableplus"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
+# General-purpose text editor
 cask "textmate"
+# Open-source BitTorrent client
 cask "transmission"
+# Open-source code editor
+cask "visual-studio-code"
+# Multimedia player
 cask "vlc"
-vscode "anweber.vscode-httpyac"
-vscode "ardonplay.vscode-jetbrains-icon-theme"
-vscode "bcanzanella.openmatchingfiles"
+# Native desktop client for WhatsApp
+cask "whatsapp"
+mas "Klack", id: 6446206067
+mas "Save to Raindrop.io", id: 1549370672
+mas "The Unarchiver", id: 425424353
+vscode "adpyke.vscode-sql-formatter"
 vscode "biomejs.biome"
 vscode "bradlc.vscode-tailwindcss"
-vscode "bruceyuhb.hsl-preview"
-vscode "bungcip.better-toml"
-vscode "catppuccin.catppuccin-vsc"
-vscode "christian-kohler.path-intellisense"
+vscode "ctf0.save-editors-layout"
 vscode "dbaeumer.vscode-eslint"
-vscode "denoland.vscode-deno"
 vscode "editorconfig.editorconfig"
-vscode "emmanuelbeziat.vscode-great-icons"
+vscode "emilast.logfilehighlighter"
 vscode "esbenp.prettier-vscode"
 vscode "expo.vscode-expo-tools"
-vscode "formulahendry.auto-close-tag"
-vscode "formulahendry.auto-rename-tag"
-vscode "geddski.macros"
-vscode "github.vscode-github-actions"
-vscode "golang.go"
-vscode "kricsleo.vscode-package-json-inspector"
-vscode "lokalise.i18n-ally"
-vscode "mikestead.dotenv"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-edgedevtools.vscode-edge-devtools"
-vscode "ms-vscode.makefile-tools"
-vscode "naumovs.color-highlight"
-vscode "orta.vscode-jest"
-vscode "redhat.java"
-vscode "redhat.vscode-yaml"
+vscode "gitbybit.gitbybit"
+vscode "github.vscode-pull-request-github"
+vscode "mrmlnc.vscode-json5"
 vscode "richie5um2.vscode-sort-json"
-vscode "statelyai.stately-vscode"
-vscode "tomoki1207.pdf"
+vscode "tamasfe.even-better-toml"
 vscode "unifiedjs.vscode-mdx"
 vscode "unional.vscode-sort-package-json"
 vscode "usernamehw.errorlens"
-vscode "vercel.turbo-vsc"
-vscode "vscjava.vscode-gradle"
-vscode "vscjava.vscode-java-debug"
-vscode "vscjava.vscode-java-dependency"
-vscode "vscjava.vscode-java-pack"
-vscode "vscjava.vscode-java-test"
-vscode "vscjava.vscode-maven"
+vscode "vscodevim.vim"
 vscode "yoavbls.pretty-ts-errors"
-vscode "yzhang.markdown-all-in-one"
-go "github.com/air-verse/air"
-go "golang.org/x/tools/gopls"
-go "honnef.co/go/tools/cmd/staticcheck"
+uv "kokoro-tts"
+uv "opencode-monitor[charts,export]"
+npm "prettier"

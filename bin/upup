@@ -6,28 +6,20 @@ set -e
 set -u
 set -o pipefail
 
-# Dotfiles
-# dotfiles
-# echo
+# Ask for the administrator password upfront
+echo "Activate sudo"
+sudo echo "Sudo activated!"
+echo
 
-caller=$1
-
-if [[ $caller != "daily" ]]; then
-  # Ask for the administrator password upfront
-  echo "Activate sudo"
-  sudo echo "Sudo activated!"
+# macOS
+echo "Updating macOS system..."
+sudo softwareupdate -ia --verbose
+echo
+# App Store
+# https://github.com/mas-cli/mas?tab=readme-ov-file#%EF%B8%8F-known-issues
+echo "Updating apps from App Store..."
+sudo mas upgrade
   echo
-
-  # macOS
-  echo "Updating macOS system..."
-  sudo softwareupdate -ia --verbose
-  echo
-  # App Store
-  # https://github.com/mas-cli/mas?tab=readme-ov-file#%EF%B8%8F-known-issues
-  echo "Updating apps from App Store..."
-  sudo mas upgrade
-  echo
-fi
 
 # Homebrew
 echo "Updating Homebrew packages..."
@@ -37,12 +29,10 @@ brew cleanup
 brew doctor
 echo
 
-if [[ $caller != "daily" ]]; then
 # Raycast
 echo "Updating Raycast and its extensions..."
 open raycast://extensions/raycast/raycast/check-for-updates
 open raycast://extensions/raycast/raycast/check-for-extension-updates
-fi
 
 # npm
 echo "Updating global pnpm modules..."

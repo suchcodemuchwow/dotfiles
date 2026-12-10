@@ -1,0 +1,18 @@
+{
+    "window.density.layout": "compact",
+    "workbench.activityBar.compact": true,
+    "gitbybit.git-config.user.name": "suchcodemuchwow",
+    "gitbybit.git-config.user.email": "suchcodemuchwow@users.noreply.github.com",
+    "editor.renderWhitespace": "all",
+
+    "editor.cursorBlinking": "smooth",
+    "terminal.integrated.textBlinking": true,
+    "terminal.integrated.cursorBlinking": true,
+    "editor.minimap.enabled": false,
+    "workbench.colorTheme": "Dark Modern",
+    "editor.stickyScroll.enabled": false,
+    "breadcrumbs.enabled": false,
+    "editor.renderControlCharacters": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "editor.lineNumbers": "off"
+}

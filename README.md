@@ -1,134 +1,41 @@
-# ~suchcodemuchwow 🌮
+# dotfiles
 
-My personal dotfiles for configuring macOS with Zsh and Homebrew.
+My macOS setup: shell config, Homebrew apps and app settings (via [Mackup](https://github.com/lra/mackup)).
 
-![suchcodemuchwow terminal](screenshot.png)
+## Layout
 
-> [!IMPORTANT]
-> Please only open pull requests that fix bugs or add improvements without any breaking changes.
+| Path | What |
+| --- | --- |
+| `tilde/.zshrc` | Shell entrypoint, symlinked to `~/.zshrc` |
+| `zsh/` | `env.zsh`, `aliases.zsh`, `functions.zsh` sourced by `.zshrc` |
+| `bin/` | Small scripts, added to `PATH` |
+| `setup/Brewfile` | Everything installed with Homebrew (formulae, casks, VS Code extensions) |
+| `setup/macos.sh` | Optional macOS defaults (review before running) |
+| `tilde/.mackup.cfg` | Mackup config (allowlist only) |
+| `mackup-apps/` | Custom Mackup app definitions that skip credentials and personal data |
+| `mackup/` | The backed-up app settings (git, VS Code, Ghostty, tmux, Terminal, Moom, OpenCode) |
 
-I recommend forking this repository to create your own set of dotfiles.
+Machine-specific shell config goes in `~/.zshrc.local` (not tracked).
 
-## Requirements
-
-- macOS
-- Homebrew (the install script will install Homebrew)
-- Zsh (the install script will install Zsh via Homebrew)
-
-## What's in there?
-
-- Handy [binary scripts](bin/)
-- [Custom color scheme](colors/)
-- [Git aliases](git/.gitconfig)
-- [Shell aliases](zsh/aliases.zsh)
-- zsh / fzf
-- git / delta syntax-highlighting diff tool
-- Sensible [macOS defaults](setup/macos.sh)
-- [Neovim](tilde/.config/nvim/)
-- [macOS apps and VSCode extensions](setup/Brewfile) I use
-- [macOS tips & tricks](/docs/macOS%20Tips%20&%20Tricks.md)
-
-## Mackup (app settings backup)
-
-Settings for apps/dotfiles are backed up with [Mackup](https://github.com/lra/mackup) into [`mackup/`](mackup/).
-Only an explicit allowlist is synced (see [`tilde/.mackup.cfg`](tilde/.mackup.cfg)). Credentials and
-personal data (ssh, docker, gh, git identity, auth tokens) are intentionally excluded.
+## New Mac
 
 ```shell
-brew install mackup
-cp tilde/.mackup.cfg ~/.mackup.cfg   # adjust `path` to where this repo lives
-mackup backup                        # update backup, then review `git diff` before committing
-mackup restore                       # on a new machine
+xcode-select --install
+git clone https://github.com/suchcodemuchwow/dotfiles.git ~/Developer/dotfiles
+~/Developer/dotfiles/setup.sh
 ```
 
-## Installation
-
-1. Enable **Firewall** under **System Settings** → **Network**
-1. Point the DNS Servers to [Cloudflare DNS](https://one.one.one.one/dns/) 
-    - `1.1.1.1`
-    - `1.0.0.1`
-    - `2606:4700:4700::1111`
-    - `2606:4700:4700::1001`
-1. Configure Git and GitHub SSH
-    1. [Generate SSH key and add it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-    1. [Add your public SSH key to GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
-    1. Test your authentication with:
-        ```
-        ssh -T git@github.com
-        ```
-1. Install [fonts](fonts/)
-1. Choose _manual_ or _automatic_ dotfiles installation below
-
-### Manually
+## Updating
 
 ```shell
-git clone git@github.com:suchcodemuchwow/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./setup/zsh.sh
-./setup/brew.sh
-./setup/misc.sh
-./setup/bins.sh
-./setup/symlinks.sh
+mackup backup                                              # copy current app settings into mackup/
+brew bundle dump --file=setup/Brewfile --force             # refresh the Brewfile
+git diff                                                   # review: nothing personal or secret
+git add -A && git commit -m "Update dotfiles" && git push
 ```
 
-### Automatically
+## What is intentionally NOT backed up
 
-To automate the setup of your dotfiles on a new machine, use the [setup](./setup.sh) script.
-
-> [!CAUTION]
-> Use at your own risk!
-
-```shell
-git clone git@github.com:suchcodemuchwow/dotfiles.git ~/dotfiles
-~/dotfiles/setup.sh
-```
-
-This will install all required dotfiles in your home directory as symlinks. Everything is then configured via modifying files in `~/dotfiles`.
-
-### Additional setup
-
-```shell
-# Set macOS defaults
-./setup/macos.sh
-
-# Use alternative icons for apps
-./setup/icons.sh
-
-# Install colors schemes across the apps
-bin/sync-color-themes
-```
-
-## Local customizations
-
-The dotfiles can be extended to suit additional local
-requirements by using the following files:
-
-#### `~/.zsh.local`
-
-If this file exists, it will be automatically sourced
-after all the other shell related files allowing its
-content to add to or overwrite the existing aliases, settings, PATH,
-etc.
-
-#### `~/.gitconfig.local`
-
-If this file exists, it will be automatically
-included after the configurations from `~/.gitconfig` allowing
-its content to overwrite or add to the existing `git` configurations.
-
-> [!TIP]
-> Use `~/.gitconfig.local` to store [sensitive information](git/) such
-as the `git` user credentials for individual repositories.
-
-## License
-
-MIT License.
-
-## Inspiration
-
-- [holman/dotfiles](https://github.com/holman/dotfiles)
-- [mathiasbynes/dotfiles](https://github.com/mathiasbynens/dotfiles)
-- https://remysharp.com/2018/08/23/cli-improved
-- https://evanhahn.com/a-decade-of-dotfiles/
-- https://cpojer.net/posts/set-up-a-new-mac-fast
-- https://thevaluable.dev/zsh-install-configure-mouseless/
+Credentials and personal data: SSH keys and config, `gh`/Docker/Codex/OpenCode auth tokens, Moom license,
+mail and database client data. The Mackup config is an allowlist, so new apps are never picked up automatically.
+Sign in to those again on a new machine.

@@ -8,7 +8,7 @@ export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
 
 export TERM="xterm-256color"
-export DOTFILES="$HOME/dotfiles"
+export DOTFILES="$HOME/Developer/dotfiles"
 export WORKSPACE="$HOME/Developer"
 
 # Preferred editor
@@ -81,8 +81,6 @@ export LS_COLORS='di=34:ln=1;34:so=33:pi=33:ex=1;36:bd=34;46:cd=34;43:su=30;41:s
 # Privacy
 # https://nextjs.org/telemetry
 export NEXT_TELEMETRY_DISABLED=1
-# https://www.gatsbyjs.com/docs/telemetry/
-export GATSBY_TELEMETRY_DISABLED=1
 
 # Homebrew: https://docs.brew.sh/Manpage#environment
 export HOMEBREW_INSTALL_BADGE='☕'
@@ -92,12 +90,6 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_INSECURE_REDIRECT=1
 export HOMEBREW_BUNDLE_FILE="$DOTFILES/setup/Brewfile"
 export HOMEBREW_CASK_OPTS="--appdir=/Applications --require-sha"
-
-# git-friendly: disable bundle after pull
-export GIT_FRIENDLY_NO_BUNDLE=true
-
-# git-friendly: disable URL copying after push
-export GIT_FRIENDLY_NO_COPY_URL_AFTER_PUSH=true
 
 # Ripgrep config file location
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"

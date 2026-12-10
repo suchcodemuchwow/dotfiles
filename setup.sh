@@ -1,105 +1,50 @@
 #!/bin/bash
-
+# Bootstrap a new Mac from this repo. Safe to re-run; existing files are backed up as *.backup.
+#   git clone https://github.com/suchcodemuchwow/dotfiles.git ~/Developer/dotfiles
+#   ~/Developer/dotfiles/setup.sh
 set -euo pipefail
 
-cd "$(dirname $0)"
+DOTFILES="$HOME/Developer/dotfiles"
+cd "$DOTFILES"
 
-red=$(tput setaf 1)
-green=$(tput setaf 2)
-yellow=$(tput setaf 3)
-light_red=$(tput setaf 9)
-bold=$(tput bold)
-reset=$(tput sgr0)
+step() { printf '\n==> %s\n' "$1"; }
 
-title() {
-  echo "${bold}==> $1${reset}"
-  echo
+link() { # link <source> <target>
+  local src=$1 dst=$2
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then echo "ok   $dst"; return; fi
+  if [ -e "$dst" ] || [ -L "$dst" ]; then mv "$dst" "$dst.backup"; echo "backup $dst -> $dst.backup"; fi
+  ln -s "$src" "$dst" && echo "link $dst -> $src"
 }
 
-indent() {
-  sed 's/^/  /'
-}
+step "Xcode Command Line Tools"
+xcode-select -p &>/dev/null || { xcode-select --install; echo "Re-run this script after the install finishes."; exit 0; }
 
-warning() {
-  tput setaf 1
-  echo "/!\\ $1 /!\\"
-  tput sgr0
-}
-
-command_exists() {
-  command -v "$@" &> /dev/null
-}
-
-echo -e "
-${yellow}
-          _ ._  _ , _ ._
-        (_ ' ( \`  )_  .__)
-      ( (  (    )   \`)  ) _)
-     (__ (_   (_ . _) _) ,__)
-           ~~\ ' . /~~
-         ,::: ;   ; :::,
-        ':::::::::::::::'
- ____________/_ __ \____________
-|                               |
-|  Welcome to @suchcodemuchwow dotfiles  |
-|_______________________________|
-"
-echo
-echo -e "${yellow}!!! ${red}WARNING${yellow} !!!"
-echo -e "${light_red}This script will delete all your configuration files!"
-echo -e "${light_red}Use it at your own risk."
-
-if [ $# -ne 1 ] || [ "$1" != "-y" ]; then
-  echo -e "${yellow}Press Enter key to continue...${reset}\n"
-  read key
+step "Homebrew"
+if ! command -v brew &>/dev/null; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Backup existing zsh file
-if [[ -e "$HOME/.zshrc" ]]; then
-  mv "$HOME/.zshrc" "$HOME/.zshrc.backup"
-fi
+step "Apps, tools, VS Code extensions (setup/Brewfile)"
+brew bundle --file="$DOTFILES/setup/Brewfile"
 
-# Use Touch ID to authorize sudo
-if [ ! -f /etc/pam.d/sudo_local ]; then
-  echo "auth       sufficient     pam_tid.so" | sudo tee /etc/pam.d/sudo_local
-fi
+step "Shell and Mackup config"
+link "$DOTFILES/tilde/.zshrc" "$HOME/.zshrc"
+link "$DOTFILES/tilde/.ripgreprc" "$HOME/.ripgreprc"
+link "$DOTFILES/tilde/.tldrrc" "$HOME/.tldrrc"
+link "$DOTFILES/tilde/.mackup.cfg" "$HOME/.mackup.cfg"
+link "$DOTFILES/mackup-apps" "$HOME/.mackup"
 
-# Ask for the administrator password upfront
-warning "Activate sudo"
-sudo echo "Sudo activated!"
-echo
+step "Restore app settings with Mackup"
+echo "This overwrites git, VS Code, Ghostty, tmux, Terminal, Moom and OpenCode settings with the repo copy."
+read -r -p "Run 'mackup restore'? [y/N] " yn
+[[ "$yn" =~ ^[Yy]$ ]] && mackup restore
 
-# Setup Zsh and register it as a default shell
-title "Setting up zsh..."
-./setup/zsh.sh
-echo
+cat <<'MSG'
 
-# Install Homebrew and packages/apps
-#title "Setting up Homebrew..."
-#./setup/brew.sh
-#echo
-
-# Install Xcode & GitHub CLI & Node.js packages
-./setup/misc.sh
-echo
-
-# Ensure custom scripts are executable
-title "Preparing binary scripts..."
-./setup/bins.sh
-echo
-
-# Set macOS defaults
-if [[ "$(uname -s)" == "Darwin" ]]; then
-  title "Configuring macOS..."
-#  ./setup/macos.sh
-  echo "Defaults configured!" | indent
-  echo
-fi
-
-# Install dotfiles symlinks
-title "Configuring software..."
-./setup/symlinks.sh
-
-echo "🦏 ${green}All done! Open a new terminal for the changes to take effect.${reset}" | indent
-echo
-bin/nyan
+Done. Manual steps left:
+  - git identity is the GitHub noreply address (see ~/.gitconfig); `gh auth login`
+  - Create ~/.zshrc.local for machine-specific paths/aliases (not tracked)
+  - Sign in to Bitwarden / Raycast (import settings), Claude, OpenCode (auth is NOT backed up)
+  - Optional: ./setup/macos.sh to apply macOS defaults (review it first)
+MSG

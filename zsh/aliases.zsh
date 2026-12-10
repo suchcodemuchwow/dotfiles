@@ -22,7 +22,6 @@ alias projects='cd $WORKSPACE'
 
 # zshrc config
 alias zshrc='$EDITOR ~/.zshrc'
-alias reload="source ~/.zshrc && echo 'Shell config reloaded from ~/.zshrc'"
 
 # Sane defaults for built-ins (verbose and interactive)
 alias cp='cp -iv'
@@ -48,18 +47,12 @@ alias vim="nvim"
 alias e="$EDITOR"
 alias where="which"
 alias pn="pnpm"
-alias pnpx="pnpm dlx"
-alias gcz="pnpx git-cz"
-alias bins="ll /Users/dev/dotfiles/bin"
-alias fuckinmackup="mackup backup --force && mackup uninstall"
+alias bins="ls $DOTFILES/bin"
 alias saytime="defaults write com.apple.speech.synthesis.general.prefs TimeAnnouncementPrefs -dict-add TimeAnnouncementsEnabled -bool YES;killall SystemUIServer"
 alias dontsaytime="defaults write com.apple.speech.synthesis.general.prefs TimeAnnouncementPrefs -dict-add TimeAnnouncementsEnabled -bool NO;killall SystemUIServer"
 alias saytimequarter="defaults write com.apple.speech.synthesis.general.prefs TimeAnnouncementPrefs -dict-add TimeAnnouncementsInterval -int 0;killall SystemUIServer"
 alias saytimehalfhour="defaults write com.apple.speech.synthesis.general.prefs TimeAnnouncementPrefs -dict-add TimeAnnouncementsInterval -int 1;killall SystemUIServer"
 alias saytimehourly="defaults write com.apple.speech.synthesis.general.prefs TimeAnnouncementPrefs -dict-add TimeAnnouncementsInterval -int 2;killall SystemUIServer"
-
-# Apps
-alias grip="open -a 'DataGrip.app' ."
 
 #
 # Built-ins upgrades
@@ -77,15 +70,9 @@ command_exists eza && alias ls="eza -a --no-user --no-time --long"
 command_exists eza && alias ll="eza -a --no-user --long --header -g --icons --git"
 command_exists eza && alias llt="eza -a --icons --tree --git-ignore"
 
-# Safer reversible file removal: https://github.com/sindresorhus/trash-cli
-# command_exists trash && alias rm="trash"
-
 # Tldr: https://tldr.sh/
 command_exists tldr && alias man="tldr"
 command_exists tldr && alias help="tldr"
-
-# Prettyping: https://denilson.sa.nom.br/prettyping/
-command_exists prettyping && alias ping="prettyping --nolegend"
 
 # Download file and save it with the name of the remote file in the current working directory
 # Usage: get <URL>
@@ -99,10 +86,10 @@ alias get="curl -O -L"
 alias gs="git status"
 alias gss="git status -sb"
 alias gd="git diff"
-alias gp="pull --recurse-submodules"
+alias gp="git pull --recurse-submodules"
 alias gl="git log --pretty=format:'%C(magenta)%h%Creset%C(auto)%d%Creset %s %C(blue bold)— %cr ~ %an%Creset'"
-alias gpu="push"
-alias gpuf="push --force-with-lease"
+alias gpu="git push"
+alias gpuf="git push --force-with-lease"
 
 # Preview and open files in the current dir
 command_exists fzf && command_exists bat && alias preview="fzf --preview 'bat --color \"always\" {}'"
@@ -155,8 +142,6 @@ alias restartmac="sudo shutdown -r now"
 # Show/hide all desktop icons (useful when presenting)
 alias showdesktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
-
-alias actor="act --container-architecture linux/amd64"
 
 alias brew-list-installed="brew list --installed-on-request | xargs -I {} brew desc {}"
 

@@ -1,8 +1,5 @@
-Brewfile.lock.json
 .DS_Store
 Thumbs.db
-vscode/**/workspaceStorage/
-vscode/**/syncLocalSettings.json
-lazygit/state.yml
-private/
-tilde/.ssh/*
+Brewfile.lock.json
+*.backup
+*.before-cleanup
