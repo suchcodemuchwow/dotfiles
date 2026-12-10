@@ -1,0 +1,160 @@
+#!/bin/zsh
+# Safe, unattended dotfiles backup. NEVER pushes.
+#
+#   dotfiles-backup             run now: mackup backup + Brewfile refresh + secret scan + local commit
+#   dotfiles-backup --check     only run the secret scan on what is currently in the repo
+#   dotfiles-backup --install   schedule it weekly (launchd, Sundays 10:00)
+#   dotfiles-backup --uninstall remove the schedule
+#
+# If the scan finds anything suspicious, nothing is committed and the generated files are discarded.
+# Review and push yourself:  cd ~/Developer/dotfiles && git log -p -1 && git push
+
+set -u
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+DOTFILES="$HOME/Developer/dotfiles"
+LABEL="local.dotfiles-backup"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+LOG="$HOME/Library/Logs/dotfiles-backup.log"
+BREWFILE="setup/Brewfile"
+TRACKED=(mackup "$BREWFILE")
+
+log()    { print -r -- "$(date '+%F %T') $*" | tee -a "$LOG"; }
+notify() { osascript -e "display notification \"$1\" with title \"dotfiles backup\"" >/dev/null 2>&1; }
+
+# ---------------------------------------------------------------- scan
+# Returns 0 when clean. Prints findings and returns 1 otherwise.
+scan() {
+  local hits=0 tmp f
+  tmp=$(mktemp -d)
+
+  # 1. file names that must never be backed up
+  local bad
+  bad=$(find mackup -type f 2>/dev/null | grep -iE '(auth\.json|credential|\.ssh/|\.env($|\.)|id_(rsa|ed25519|ecdsa)|\.pem$|\.p12$|\.key$|license|keychain|cookies|history|\.netrc|\.npmrc|\.pypirc|\.kube/|\.aws/|\.gnupg/|\.docker/config)')
+  if [[ -n "$bad" ]]; then print -r -- "FORBIDDEN FILE NAME:"; print -r -- "$bad"; hits=1; fi
+
+  # 2. content: build a text view of everything (binary plists converted to xml)
+  find mackup "$BREWFILE" -type f 2>/dev/null | while read -r f; do
+    mkdir -p "$tmp/$(dirname "$f")"
+    if [[ "$f" == *.plist ]]; then
+      # binary plist -> xml; drop base64 <data> payload lines (encoded fonts/colors, not text secrets)
+      plutil -convert xml1 -o - "$f" 2>/dev/null | grep -vE '^[[:space:]]*[A-Za-z0-9+/=]{30,}[[:space:]]*$' > "$tmp/$f"
+    else cp "$f" "$tmp/$f"; fi
+  done
+
+  local out
+  # personal names
+  out=$(grep -rniIE 'gurdin|cavit|baturalp' "$tmp" 2>/dev/null | sed "s|$tmp/||" | cut -c1-140)
+  [[ -n "$out" ]] && { print -r -- "PERSONAL NAME:"; print -r -- "$out"; hits=1; }
+
+  # any e-mail address except GitHub noreply
+  out=$(grep -rnIEo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' "$tmp" 2>/dev/null | sed "s|$tmp/||" | grep -viE '@users\.noreply\.github\.com|@example\.(com|org)|@[0-9.]*\.(png|jpg|svg)')
+  [[ -n "$out" ]] && { print -r -- "EMAIL ADDRESS:"; print -r -- "$out"; hits=1; }
+
+  # tokens / keys / private keys
+  out=$(grep -rnIiE 'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}|(api[_-]?key|secret|token|passw(or)?d)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"' ]{12,}' "$tmp" 2>/dev/null | sed "s|$tmp/||" | cut -c1-140)
+  [[ -n "$out" ]] && { print -r -- "SECRET-LIKE CONTENT:"; print -r -- "$out"; hits=1; }
+
+  # absolute home paths leak the username
+  out=$(grep -rnIE '/Users/[A-Za-z0-9._-]+/' "$tmp" 2>/dev/null | sed "s|$tmp/||" | cut -c1-140)
+  [[ -n "$out" ]] && { print -r -- "ABSOLUTE HOME PATH (warning only):"; print -r -- "$out"; }
+
+  rm -rf "$tmp"
+  return $hits
+}
+
+# ---------------------------------------------------------------- schedule
+install_agent() {
+  mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+  cat > "$PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>$DOTFILES/bin/dotfiles-backup</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>$LOG</string>
+  <key>StandardErrorPath</key><string>$LOG</string>
+</dict>
+</plist>
+EOF
+  launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$PLIST" && echo "Scheduled weekly (Sundays 10:00). Log: $LOG"
+}
+
+uninstall_agent() {
+  launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null
+  rm -f "$PLIST" && echo "Schedule removed."
+}
+
+# ---------------------------------------------------------------- main
+case "${1:-}" in
+  --install)   install_agent; exit $? ;;
+  --uninstall) uninstall_agent; exit $? ;;
+esac
+
+mkdir -p "$(dirname "$LOG")"
+cd "$DOTFILES" || { log "repo not found: $DOTFILES"; exit 1; }
+
+if [[ "${1:-}" == "--check" ]]; then
+  scan && echo "scan clean" ; exit $?
+fi
+
+# Don't run on top of the user's unfinished work in the files we manage.
+if [[ -n "$(git status --porcelain -- "${TRACKED[@]}")" ]]; then
+  log "SKIPPED: uncommitted changes in ${TRACKED[*]}. Commit or discard them first."
+  notify "Skipped: uncommitted changes in backup files"
+  exit 1
+fi
+
+log "=== backup start ==="
+
+# 1. app settings
+mackup backup --force >>"$LOG" 2>&1 || log "mackup reported a problem (see log)"
+
+# 2. Brewfile: dump, keep our header, drop taps that provide nothing installed
+tmpb=$(mktemp)
+if brew bundle dump --file="$tmpb" --force >>"$LOG" 2>&1; then
+  full=$( (brew list --full-name; brew list --cask --full-name) 2>/dev/null | grep / )
+  {
+    sed -n '1,/^$/p' "$BREWFILE"        # preserved header (comments up to first blank line)
+    while IFS= read -r line; do
+      if [[ "$line" == tap\ * ]]; then
+        t=${${line#tap \"}%%\"*}
+        [[ "$t" == homebrew/* ]] && continue
+        print -r -- "$full" | grep -q "^$t/" || continue
+      fi
+      print -r -- "$line"
+    done < "$tmpb"
+  } > "$BREWFILE.new" && mv "$BREWFILE.new" "$BREWFILE"
+else
+  log "brew bundle dump failed (see log)"
+fi
+rm -f "$tmpb"
+
+# 3. nothing changed?
+if [[ -z "$(git status --porcelain -- "${TRACKED[@]}")" ]]; then
+  log "no changes"; exit 0
+fi
+
+# 4. secret scan; on failure discard generated files so nothing sensitive stays in the repo
+findings=$(scan)
+if [[ $? -ne 0 ]]; then
+  log "SCAN FAILED, nothing committed. Findings:"; print -r -- "$findings" | tee -a "$LOG"
+  git checkout -- "${TRACKED[@]}" 2>/dev/null
+  git clean -fdq -- mackup 2>/dev/null
+  notify "Scan found sensitive data. Nothing committed. See $LOG"
+  exit 2
+fi
+[[ -n "$findings" ]] && { log "scan warnings:"; print -r -- "$findings" | tee -a "$LOG"; }
+
+# 5. commit locally (never push)
+git add -- "${TRACKED[@]}"
+git commit -qm "Backup $(date '+%Y-%m-%d')" -- "${TRACKED[@]}" && {
+  log "committed: $(git log -1 --format='%h %s') ($(git diff --shortstat HEAD~1 HEAD | xargs))"
+  notify "Backup committed locally. Review and push."
+}
+log "=== backup done ==="
