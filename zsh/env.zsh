@@ -9,14 +9,10 @@ export LANGUAGE="en_US.UTF-8"
 
 export TERM="xterm-256color"
 export DOTFILES="$HOME/dotfiles"
-export WORKSPACE="$HOME/dev"
+export WORKSPACE="$HOME/Developer"
 
 # Preferred editor
-if command -v cot &> /dev/null; then
-  export EDITOR='nano'
-else
-  export EDITOR='nano'
-fi
+export EDITOR=code
 
 export VISUAL="$EDITOR"
 
@@ -105,3 +101,5 @@ export GIT_FRIENDLY_NO_COPY_URL_AFTER_PUSH=true
 
 # Ripgrep config file location
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+
+export HOMEBREW_NO_ENV_HINTS=1

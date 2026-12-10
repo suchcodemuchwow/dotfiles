@@ -2,6 +2,7 @@ source $HOME/dotfiles/zsh/path.zsh
 source $HOME/dotfiles/zsh/env.zsh
 source $HOME/dotfiles/zsh/options.zsh
 source $HOME/dotfiles/zsh/aliases.zsh
+source $HOME/dotfiles/zsh/functions.zsh
 source $HOME/dotfiles/zsh/completion.zsh
 source $HOME/dotfiles/zsh/key_bindings.zsh
 

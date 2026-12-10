@@ -15,7 +15,9 @@ alias -- -="cd -" # previous working directory
 
 # Hot-access directories
 alias dotfiles='cd $DOTFILES'
-alias library='d $HOME/Library'
+alias library='cd $HOME/Library'
+alias s="source ~/.zshrc && echo 'Shell config reloaded from ~/.zshrc'"
+alias j="z "
 alias projects='cd $WORKSPACE'
 
 # zshrc config
