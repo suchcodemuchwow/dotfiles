@@ -35,12 +35,14 @@ if [ ! -d "$HOME/.sdkman" ]; then
   curl -s "https://get.sdkman.io?rcupdate=false" | bash   # rcupdate=false: don't touch ~/.zshrc (it is a repo symlink)
 fi
 if [ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]; then
-  sed -i.bak 's/^sdkman_auto_answer=.*/sdkman_auto_answer=true/' "$HOME/.sdkman/etc/config" && rm -f "$HOME/.sdkman/etc/config.bak"
-  set +u; source "$HOME/.sdkman/bin/sdkman-init.sh"
-  while read -r candidate version; do
-    [ -n "${candidate:-}" ] && sdk install "$candidate" "$version"
-  done < "$PK/sdkman.txt"
-  set -u
+  # SDKMAN needs bash 4+ or zsh; macOS ships bash 3.2, so run it under zsh.
+  SDKMAN_LIST="$PK/sdkman.txt" zsh -c '
+    export sdkman_auto_answer=true
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+    while read -r candidate version; do
+      [ -n "$candidate" ] && sdk install "$candidate" "$version"
+    done < "$SDKMAN_LIST"
+  '
 fi
 
 install_list() { # install_list <file> <command...>
