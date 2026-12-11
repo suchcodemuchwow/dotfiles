@@ -73,8 +73,9 @@ defaults write -g WebContinuousSpellCheckingEnabled -bool true
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
 
-# Save screenshots to the desktop, as PNG
-defaults write com.apple.screencapture location -string "$HOME/Desktop"
+# Save screenshots to ~/Pictures/screenshots, as PNG
+mkdir -p "$HOME/Pictures/screenshots"
+defaults write com.apple.screencapture location -string "$HOME/Pictures/screenshots"
 defaults write com.apple.screencapture type -string "png"
 
 ###############################################################################
