@@ -1,0 +1,49 @@
+---
+servings: 2
+description: |
+    3-day starter plan built from your Kickstart pack. Swap anything —
+    each line points at a recipe in this pack; add days or your own recipes.
+---
+
+== Day 1 (2026-12-11) ==
+
+Breakfast: \
+- @./Breakfast/Molletes{}
+
+Lunch: \
+- @./Lunch/Keto Cheese Wraps{}
+
+Dinner: \
+- @./Dinner/Black Bean Burrito{2%servings} \
+- @./Sides & Drinks/Wonton Chips{}
+
+== Day 2 (2026-12-12) ==
+
+Breakfast: \
+- @./Breakfast/Meal Prep Waffles{2%servings}
+
+Lunch: \
+- @./Lunch/Kid Friendly Quesadilla{}
+
+Dinner: \
+- @./Dinner/Chicken and Dumplings{2%servings} \
+- @./Sides & Drinks/Cheese Biscuits{}
+
+== Day 3 (2026-12-13) ==
+
+Breakfast: \
+- @./Breakfast/Soft Boiled Eggs{2%servings}
+
+Lunch: \
+- @./Lunch/Vegan Buddha Bowl{2%servings}
+
+Dinner: \
+- @./Dinner/Paccheri with Ragu{} \
+- @./Sides & Drinks/Quick Soy Milk{}
+
+== Snacks ==
+
+- @./Snack/No Cook Bagel Cream Cheese{} \
+- @./Snack/Mini Hot Dogs{} \
+- @./Snack/Meat and Cheese Board{} \
+- @./Snack/Cranberry Brie{}
