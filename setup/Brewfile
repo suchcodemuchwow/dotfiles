@@ -2,7 +2,7 @@
 # Install everything:  brew bundle --file=setup/Brewfile
 # Refresh from this Mac:  brew bundle dump --file=setup/Brewfile --force
 #
-# Installed by hand (not in Homebrew): Claude, Handy, Comoji, MEGAsync, ProtonVPN,
+# Installed by hand (not in Homebrew): Claude, Handy, Comoji, ProtonVPN,
 # Raindrop.io, Logi Options+, Moom, Safari extensions.
 
 tap "anomalyco/tap", trusted: true
