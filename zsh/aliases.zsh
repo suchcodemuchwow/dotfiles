@@ -76,6 +76,9 @@ command_exists tldr && alias help="tldr"
 # Usage: get <URL>
 alias get="curl -O -L"
 
+# Keep the Mac awake while a long job runs: `keepawake` (until Ctrl+C) or `caffeinate -i <command>`
+alias keepawake='caffeinate -dimsu'
+
 #
 # Helpers
 #

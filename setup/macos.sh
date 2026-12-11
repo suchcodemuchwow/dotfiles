@@ -36,6 +36,12 @@ defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
 # Disable the crash reporter
 defaults write com.apple.CrashReporter DialogType -string "none"
 
+# Save new documents to disk, not iCloud
+defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false
+
+# Don't reopen windows when logging back in
+defaults write com.apple.loginwindow TALLogoutSavesState -bool false
+
 # Appearance: Graphite
 defaults write -g AppleAquaColorVariant -int 6
 
@@ -48,6 +54,37 @@ defaults write -g AppleHighlightColor -string '0.698039 0.843137 1.000000 Blue'
 
 # Enable full keyboard access for all controls (e.g. Tab in modal dialogs)
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
+
+# Very fast key repeat; keys repeat instead of showing the accent popup
+defaults write NSGlobalDomain KeyRepeat -int 1
+defaults write NSGlobalDomain InitialKeyRepeat -int 10
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+
+# No smart quotes, smart dashes, automatic period or auto-capitalization
+# (they corrupt code and commands pasted or typed into native text fields)
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
+
+# Turn off inline predictive text (gray ghost-text suggestions)
+# NOTE: key known from earlier macOS versions, not verified on macOS 27
+defaults write -g NSAutomaticInlinePredictionEnabled -bool false
+
+# Scrolling: natural scrolling off; clicking a scrollbar jumps to that spot
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+defaults write NSGlobalDomain AppleScrollerPagingBehavior -bool true
+
+# Drag windows from anywhere with Ctrl+Cmd held down
+defaults write -g NSWindowShouldDragOnGesture -bool true
+
+# Turn off the Spotlight Cmd+Space shortcut so Raycast can use it
+# (needs a logout to take effect)
+plist="$HOME/Library/Preferences/com.apple.symbolichotkeys.plist"
+/usr/libexec/PlistBuddy -c "Set :AppleSymbolicHotKeys:64:enabled false" "$plist" 2> /dev/null \
+  || { /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:64 dict" "$plist" 2> /dev/null; \
+       /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:64:enabled bool false" "$plist"; }
+unset plist
 
 # Language and text formats (match this Mac: English UI, Swedish region formats)
 defaults write NSGlobalDomain AppleLanguages -array "en"
@@ -77,6 +114,14 @@ defaults write com.apple.screensaver askForPasswordDelay -int 0
 mkdir -p "$HOME/Pictures/screenshots"
 defaults write com.apple.screencapture location -string "$HOME/Pictures/screenshots"
 defaults write com.apple.screencapture type -string "png"
+
+###############################################################################
+# Privacy                                                                     #
+###############################################################################
+
+# Opt out of Siri data sharing and personalized ads
+defaults write com.apple.assistant.support "Siri Data Sharing Opt-In Status" -int 2
+defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool false
 
 ###############################################################################
 # Finder                                                                      #
@@ -120,6 +165,19 @@ defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 # Finder: disable sounds
 defaults write com.apple.finder FinderSounds -bool false
 
+# Keep folders on top when sorting; show the full POSIX path in the window title
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
+
+# New Finder windows open the Home folder
+defaults write com.apple.finder NewWindowTarget -string "PfHm"
+
+# Avoid creating .DS_Store files on USB drives
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+
+# Automatically remove items from the Trash after 30 days
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
+
 # Show the ~/Library folder
 chflags nohidden ~/Library
 
@@ -156,6 +214,24 @@ defaults write com.apple.dock workspaces-auto-swoosh -bool true
 
 # Show only active applications
 defaults write com.apple.dock static-only -bool true
+
+# Don't rearrange Spaces based on most recent use
+defaults write com.apple.dock mru-spaces -bool false
+
+# Minimize windows into their application icon
+defaults write com.apple.dock minimize-to-application -bool true
+
+# Don't show recent applications in the Dock
+defaults write com.apple.dock show-recents -bool false
+
+###############################################################################
+# Menu bar                                                                    #
+###############################################################################
+
+# Tighter menu bar item spacing (helps with the notch when many apps live there)
+# Applied after SystemUIServer restarts / next login
+defaults -currentHost write -globalDomain NSStatusItemSpacing -int 6
+defaults -currentHost write -globalDomain NSStatusItemSelectionPadding -int 6
 
 ###############################################################################
 # Safari, Terminal, TextEdit, Time Machine                                    #

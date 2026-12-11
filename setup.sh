@@ -39,6 +39,24 @@ link "$DOTFILES/tilde/.tldrrc" "$HOME/.tldrrc"
 link "$DOTFILES/tilde/.mackup.cfg" "$HOME/.mackup.cfg"
 link "$DOTFILES/mackup-apps" "$HOME/.mackup"
 
+step "Touch ID for sudo"
+if grep -qs '^auth.*pam_tid.so' /etc/pam.d/sudo_local; then
+  echo "ok   already enabled"
+elif [ -f /etc/pam.d/sudo_local.template ]; then
+  sed 's/^#\(auth.*pam_tid\.so\)/\1/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local > /dev/null \
+    && echo "enabled Touch ID for sudo"
+fi
+
+step "SSH: keep keys in the agent and Keychain"
+mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+touch "$HOME/.ssh/config" && chmod 600 "$HOME/.ssh/config"
+if grep -qs 'AddKeysToAgent' "$HOME/.ssh/config"; then
+  echo "ok   already configured"
+else
+  printf '\nHost *\n  IgnoreUnknown UseKeychain\n  AddKeysToAgent yes\n  UseKeychain yes\n' >> "$HOME/.ssh/config"
+  echo "added AddKeysToAgent/UseKeychain to ~/.ssh/config"
+fi
+
 step "Restore app settings with Mackup"
 echo "This overwrites git, VS Code, Ghostty, Terminal, Moom and OpenCode settings with the repo copy."
 read -r -p "Run 'mackup restore'? [y/N] " yn
