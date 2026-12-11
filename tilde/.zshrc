@@ -14,6 +14,14 @@ export PATH="$DOTFILES/bin:$PATH"
 eval "$(fnm env)"
 eval "$(zoxide init zsh)"
 
+# Completion: repo completions (remctl, reminders) + Homebrew's
+fpath=("$DOTFILES/zsh/completions" "$(brew --prefix)/share/zsh/site-functions" $fpath)
+autoload -Uz compinit
+# Rebuild the completion cache at most once a day (so new tools' completions show up), else reuse it (fast)
+if [[ -n "$HOME/.zcompdump"(#qN.mh+24) ]]; then compinit; else compinit -C; fi
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+
 # Prompt
 PROMPT='%1~ %F{cyan}❯%f '
 
