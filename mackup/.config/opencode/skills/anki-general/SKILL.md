@@ -5,7 +5,7 @@ description: Use when creating, critiquing, or improving non-programming Anki fl
 
 # General Anki flashcards
 
-Before drafting or revising cards, read `~/.claude/rules/flashcard-general.md` and follow its applicable content, formatting, and approval workflow. This is the shared source of truth used by Claude Code; do not copy it. If it is unavailable, tell the user and proceed with reasonable flashcard practices.
+Before drafting or revising cards, read `~/.config/opencode/rules/flashcard-general.md` and follow its applicable content, formatting, and approval workflow. This is the shared source of truth used by Claude Code; do not copy it. If it is unavailable, tell the user and proceed with reasonable flashcard practices.
 
 For Anki operations, inspect the available MCP tools and actual note types and fields. Check existing decks and likely duplicates before adding cards, and verify results. Use the supported Anki interface rather than editing the collection database directly.
 

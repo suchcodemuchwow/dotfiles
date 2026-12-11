@@ -5,7 +5,6 @@
     "gitbybit.git-config.user.name": "suchcodemuchwow",
     "gitbybit.git-config.user.email": "suchcodemuchwow@users.noreply.github.com",
     "editor.renderWhitespace": "all",
-
     "editor.cursorBlinking": "smooth",
     "terminal.integrated.textBlinking": true,
     "terminal.integrated.cursorBlinking": true,
@@ -15,5 +14,26 @@
     "breadcrumbs.enabled": false,
     "editor.renderControlCharacters": false,
     "security.workspace.trust.untrustedFiles": "open",
-    "editor.lineNumbers": "off"
+    "editor.lineNumbers": "off",
+    "[javascript]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "biomejs.biome"
+    }
 }

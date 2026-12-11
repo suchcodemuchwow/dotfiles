@@ -9,7 +9,7 @@ Turn studied material and real engineering experience into useful, accurate retr
 
 ## User's shared flashcard rules
 
-Before creating or revising technical flashcards, read `~/.claude/rules/flashcard-coding.md`. For data structures and algorithms problems or cards, also read `~/.claude/rules/flashcards-dsa.md`. These files are shared with Claude Code, so use the current versions rather than copies.
+Before creating or revising technical flashcards, read `~/.config/opencode/rules/flashcard-coding.md`. For data structures and algorithms problems or cards, also read `~/.config/opencode/rules/flashcards-dsa.md`. These files are shared with Claude Code, so use the current versions rather than copies.
 
 Follow their applicable formatting and workflow requirements. When those requirements conflict with this skill's general draft format, use the rule file's full-JSON draft and approval workflow. The Reading Inbox exception in section 5 takes precedence over a rule file's general approval requirement. If the files are unavailable, explain this and use this skill's guidance.
 
