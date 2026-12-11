@@ -138,8 +138,6 @@ cask "anki"
 cask "bitwarden"
 # Native GUI for Homebrew casks
 cask "caskhub"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 # Downloads videos from different websites
 cask "downie"
 # JetBrains Mono patched with Nerd Fonts developer icons
