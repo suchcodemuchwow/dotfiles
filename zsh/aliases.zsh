@@ -76,6 +76,9 @@ command_exists tldr && alias help="tldr"
 # Usage: get <URL>
 alias get="curl -O -L"
 
+# Containers: Colima (containerd) + nerdctl, no host docker CLI. Start the VM: colima start --runtime containerd
+alias nerdctl="colima nerdctl --"
+
 #
 # Helpers
 #

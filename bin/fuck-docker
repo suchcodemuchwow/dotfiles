@@ -1,17 +1,14 @@
 #!/bin/bash
 
-# Shortcut to remove dangling Docker items:
+# Shortcut to remove dangling container items inside the Colima (containerd) VM:
 #   - all stopped containers
 #   - all unused networks
 #   - all unused anonymous volumes
-#   - all unused (incl. dandling) images
+#   - all unused (incl. dangling) images
 #   - all build cache
 #
-# Show docker disk usage at the end.
-#
 # Does not prompt for confirmation!
-#
-# Based on https://docs.docker.com/config/pruning/
+# Uses nerdctl via Colima (no host docker CLI needed): `colima start --runtime containerd` first.
 
-docker system prune -af --volumes \
-  && docker system df
+colima nerdctl -- system prune -af --volumes \
+  && colima nerdctl -- system df 2>/dev/null || true
