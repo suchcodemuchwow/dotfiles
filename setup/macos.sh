@@ -40,7 +40,7 @@ defaults write com.apple.CrashReporter DialogType -string "none"
 defaults write -g AppleAquaColorVariant -int 6
 
 # Highlight color: Blue
-defaults write -g AppleHighlightColor -string '0.709800 0.835300 1.000000'
+defaults write -g AppleHighlightColor -string '0.698039 0.843137 1.000000 Blue'
 
 ###############################################################################
 # Keyboard, language and region                                               #
@@ -49,9 +49,9 @@ defaults write -g AppleHighlightColor -string '0.709800 0.835300 1.000000'
 # Enable full keyboard access for all controls (e.g. Tab in modal dialogs)
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
 
-# Language and text formats
-defaults write NSGlobalDomain AppleLanguages -array "en" "sv"
-defaults write NSGlobalDomain AppleLocale -string "sv_SE@currency=SEK"
+# Language and text formats (match this Mac: English UI, Swedish region formats)
+defaults write NSGlobalDomain AppleLanguages -array "en"
+defaults write NSGlobalDomain AppleLocale -string "en_001@currency=sek;rg=sezzzz"
 defaults write NSGlobalDomain AppleMeasurementUnits -string "Centimeters"
 defaults write NSGlobalDomain AppleMetricUnits -bool true
 
@@ -91,8 +91,8 @@ defaults write com.apple.finder DisableAllAnimations -bool true
 defaults write com.apple.finder AppleShowAllFiles -bool true
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 
-# Hide status bar, show path bar
-defaults write com.apple.finder ShowStatusBar -bool false
+# Show status bar and path bar
+defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.finder ShowPathbar -bool true
 
 # Allow text selection in Quick Look
@@ -132,8 +132,8 @@ defaults write com.apple.dock tilesize -int 60
 # Enable spring loading for all Dock items
 defaults write com.apple.dock enable-spring-load-actions-on-all-items -bool true
 
-# Don't show indicator lights for open applications in the Dock
-defaults write com.apple.dock show-process-indicators -bool false
+# Show indicator lights for open applications in the Dock
+defaults write com.apple.dock show-process-indicators -bool true
 
 # Don't animate opening applications from the Dock
 defaults write com.apple.dock launchanim -bool false
@@ -142,9 +142,9 @@ defaults write com.apple.dock launchanim -bool false
 defaults write com.apple.dock expose-animation-duration -float 0.1
 defaults write com.apple.dock expose-group-by-app -bool true
 
-# Automatically hide and show the Dock, with a 1 second delay and no animation
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock autohide-delay -float 1
+# Dock auto-hide: off (delay and animation set to 0 in case you turn it on)
+defaults write com.apple.dock autohide -bool false
+defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock autohide-time-modifier -float 0
 
 # Disable icon bouncing
@@ -160,8 +160,8 @@ defaults write com.apple.dock static-only -bool true
 # Safari, Terminal, TextEdit, Time Machine                                    #
 ###############################################################################
 
-# Safari: home page about:blank
-defaults write com.apple.Safari HomePage -string "about:blank"
+# Safari: home page (Raindrop)
+defaults write com.apple.Safari HomePage -string "https://app.raindrop.io/my/0/%E2%9D%A4%EF%B8%8F"
 
 # Safari: enable the Develop menu and the Web Inspector
 defaults write com.apple.Safari IncludeDevelopMenu -bool true
