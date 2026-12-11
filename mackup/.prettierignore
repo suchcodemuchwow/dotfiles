@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+out
+coverage
+.next
+.nuxt
+.output
+.svelte-kit
+.astro
+.cache
+.DS_Store
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+bun.lock

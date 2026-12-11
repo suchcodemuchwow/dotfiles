@@ -1,4 +1,5 @@
 {
+    "chat.disableAIFeatures": true,
     "window.density.layout": "compact",
     "workbench.activityBar.compact": true,
     "gitbybit.git-config.user.name": "suchcodemuchwow",
