@@ -30,10 +30,6 @@ brew "colima"
 brew "coreutils"
 # Terminal visual disk space navigator
 brew "diskonaut"
-# Pack, ship and run any application as a lightweight container
-brew "docker"
-# Isolated development environments using Docker
-brew "docker-compose"
 # Speech synthesizer that supports more than hundred languages and accents
 brew "espeak-ng"
 # XML 1.0 parser
