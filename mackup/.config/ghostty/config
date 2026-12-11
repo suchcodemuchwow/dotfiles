@@ -1,2 +1,14 @@
 font-family = JetBrainsMonoNL NFM Medium
 keybind = shift+enter=text:\x1b[13;2u
+
+# Desktop notification when a long command finishes in an unfocused window (needs shell integration)
+notify-on-command-finish = unfocused
+
+# Option key acts as Alt (Alt+B / Alt+F word jumps, agent TUIs)
+macos-option-as-alt = true
+
+# Selecting text copies it
+copy-on-select = clipboard
+
+# Quit when the last window closes (the Dock only shows running apps)
+quit-after-last-window-closed = true
