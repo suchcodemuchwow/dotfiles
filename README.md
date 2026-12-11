@@ -15,7 +15,7 @@ My macOS setup: shell config, Homebrew apps and app settings (via [Mackup](https
 | `setup/macos.sh` | Optional macOS defaults (review before running) |
 | `tilde/.mackup.cfg` | Mackup config (allowlist only) |
 | `mackup-apps/` | Custom Mackup app definitions that skip credentials and personal data |
-| `mackup/` | The backed-up app settings (git, VS Code, Ghostty, Terminal, Moom, OpenCode) |
+| `mackup/` | The backed-up app settings (git, VS Code, Ghostty, Terminal, Moom, Biome, OpenCode incl. AGENTS.md + flashcard rules) |
 
 Machine-specific shell config goes in `~/.zshrc.local` (not tracked).
 
@@ -26,6 +26,11 @@ xcode-select --install
 git clone https://github.com/suchcodemuchwow/dotfiles.git ~/Developer/dotfiles
 ~/Developer/dotfiles/setup.sh
 ```
+
+## Formatting
+
+Biome is the formatter (not Prettier). Its global config lives at `~/Library/Application Support/biome/biome.json`
+(backed up by Mackup) and applies to projects that have no `biome.json` of their own.
 
 ## Global JS packages
 

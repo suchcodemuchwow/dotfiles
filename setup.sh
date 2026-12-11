@@ -32,6 +32,7 @@ step "Runtimes and global packages (Node, Bun, Java, pnpm/npm/bun packages)"
 "$DOTFILES/setup/runtimes.sh" || echo "runtimes.sh reported problems; re-run it later"
 
 step "Shell and Mackup config"
+touch "$HOME/.hushlogin"   # quiet terminal: no "Last login" line
 link "$DOTFILES/tilde/.zshrc" "$HOME/.zshrc"
 link "$DOTFILES/tilde/.ripgreprc" "$HOME/.ripgreprc"
 link "$DOTFILES/tilde/.tldrrc" "$HOME/.tldrrc"
@@ -52,6 +53,8 @@ Done. Manual steps left:
   - git identity is the GitHub noreply address (see ~/.gitconfig); `gh auth login`
   - Create ~/.zshrc.local for machine-specific paths/aliases (not tracked)
   - Kokoro TTS model files (~/AI/models/kokoro-v1.0.onnx, ~/AI/models/voices-v1.0.bin) are not in the repo
-  - Sign in to Bitwarden / Raycast (import settings), Claude, OpenCode (auth is NOT backed up)
+  - Sign in to Bitwarden / Raycast (import settings) and OpenCode (auth is NOT backed up)
+  - OpenCode's claude-agent provider needs the Claude Code CLI + its login:
+      curl -fsSL https://claude.ai/install.sh | bash   # then run `claude` once and sign in
   - Optional: ./setup/macos.sh to apply macOS defaults (review it first)
 MSG

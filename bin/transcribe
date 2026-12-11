@@ -1,14 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["faster-whisper"]
+# ///
+"""Usage: transcribe <audio-file>
 
-set -e
+Transcribes an audio file using faster-whisper (medium model, English).
+Output is saved as <filename>.txt next to the original file.
+"""
 
-if [ -z "$1" ]; then
-  echo "Usage: $0 \"video-file.mkv\""
-  exit 1
-fi
+import sys, os, pathlib
+from faster_whisper import WhisperModel
 
-INPUT="$1"
-BASENAME="${INPUT%.*}"
-MODEL_PATH=~/whisper/models/ggml-model-whisper-large-q5_0.bin
+if len(sys.argv) < 2:
+    print(__doc__)
+    sys.exit(1)
 
-ffmpeg -i "$INPUT" -vn -ar 16000 -ac 1 -f wav - | whisper-cli -m "$MODEL_PATH" -pp -f - -otxt -of "$BASENAME"
+filepath = pathlib.Path(sys.argv[1])
+if not filepath.exists():
+    print(f"File not found: {filepath}")
+    sys.exit(1)
+
+print("Loading model (medium, English)...")
+model = WhisperModel("medium", device="auto", compute_type="default")
+
+print(f"Transcribing {filepath.name}...")
+segments, info = model.transcribe(str(filepath), beam_size=5)
+
+outpath = filepath.with_suffix(".txt")
+with open(outpath, "w") as f:
+    for seg in segments:
+        f.write(f"[{seg.start:.2f}s -> {seg.end:.2f}s] {seg.text}\n")
+
+print(f"Done → {outpath.name}")
